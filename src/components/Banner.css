@@ -1,0 +1,328 @@
+/* ===== IMPORT FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* ===== BANNER ===== */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--primary-navy);
+}
+
+.banner-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgb(0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.933) 20%,
+    rgba(15, 20, 25, 0.74) 40%,
+    rgba(26, 31, 46, 0.821) 60%,
+    rgba(26, 31, 46, 0.584) 80%,
+    rgba(26, 31, 46, 0) 100%
+  );
+  z-index: 2;
+}
+
+/* ===== BANNER CONTENT ===== */
+.banner-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  text-align: left;
+  animation: slideInLeft 1s ease-out;
+  max-width: 600px;
+}
+
+/* ===== TITLE STYLES ===== */
+.banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.3;
+  letter-spacing: 2px;
+  word-spacing: normal;
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.title-line {
+  display: inline-block;
+  background: rgba(90, 103, 216, 0.25);
+  border: 2px solid var(--accent-blue);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+.title-line:hover {
+  background: rgba(90, 103, 216, 0.4);
+  transform: translateY(-2px);
+}
+
+.banner-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  line-height: 1.3;
+}
+
+.banner-description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* ===== BUTTON ===== */
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 16px 40px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-white);
+  background: linear-gradient(135deg, var(--accent-blue) 0%, #764ba2 100%);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 8px 24px rgba(90, 103, 216, 0.4);
+  width: fit-content;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: left 0.3s ease;
+  z-index: 1;
+}
+
+.banner-btn:hover::before {
+  left: 100%;
+}
+
+.banner-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(90, 103, 216, 0.6);
+}
+
+.banner-btn:active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(90, 103, 216, 0.4);
+}
+
+.btn-icon {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.banner-btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (768px) */
+@media (max-width: 1024px) {
+  .banner {
+    height: 420px;
+  }
+
+  .banner-title {
+    font-size: 56px;
+    letter-spacing: 1px;
+  }
+
+  .banner-subtitle {
+    font-size: 24px;
+  }
+
+  .banner-description {
+    font-size: 16px;
+  }
+
+  .banner-btn {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+
+  .banner-content {
+    max-width: 500px;
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Small Tablet (768px) */
+@media (max-width: 768px) {
+  .banner {
+    height: 380px;
+  }
+
+  .banner-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(26, 31, 46, 0.98) 0%,
+      rgba(26, 31, 46, 0.9) 50%,
+      rgba(45, 53, 97, 0.5) 100%
+    );
+  }
+
+  .banner-title {
+    font-size: 44px;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .banner-subtitle {
+    font-size: 20px;
+  }
+
+  .banner-description {
+    font-size: 15px;
+  }
+
+  .banner-btn {
+    padding: 12px 28px;
+    font-size: 15px;
+  }
+
+  .banner-content {
+    max-width: 100%;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}
+
+/* Mobile (480px) */
+@media (max-width: 480px) {
+  .banner {
+    height: 320px;
+  }
+
+  .banner-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(26, 31, 46, 0.99) 0%,
+      rgba(26, 31, 46, 0.95) 100%
+    );
+  }
+
+  .banner-title {
+    font-size: 32px;
+    letter-spacing: 0px;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .banner-subtitle {
+    font-size: 18px;
+  }
+
+  .banner-description {
+    font-size: 14px;
+    max-width: 100%;
+    display: none;
+  }
+
+  .banner-btn {
+    padding: 11px 24px;
+    font-size: 14px;
+  }
+
+  .banner-content {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .banner-text {
+    gap: var(--spacing-md);
+  }
+}
+
+/* Small Mobile (360px) */
+@media (max-width: 360px) {
+  .banner-title {
+    font-size: 28px;
+  }
+
+  .banner-subtitle {
+    font-size: 16px;
+  }
+
+  .banner-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .btn-icon {
+    display: none;
+  }
+}

@@ -1,0 +1,18 @@
+:root {
+  /* Màu chủ đạo theo palette */
+  --primary-red: #F7444E;
+  --primary-ivory: #F7F8F3;
+  --primary-blue: #78BCC4;
+  --primary-navy: #002C3E;
+
+  /* Mapping cho các biến cũ */
+  --bg-dark: var(--primary-navy);
+  --accent-blue: var(--primary-blue);
+  --text-white: #fff;
+  --text-gray: #7a8a99;
+  --text-light-gray: #bfc9d1;
+  --border-color: #e5e7eb;
+  --spacing-md: 24px;
+  --border-radius-lg: 18px;
+  --border-radius-md: 10px;
+}
