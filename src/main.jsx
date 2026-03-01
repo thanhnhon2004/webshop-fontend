@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { BrowserRouter } from 'react-router-dom';
 import './index.css';
-
+console.log("BASE URL:", import.meta.env.VITE_BASE_URL);
 // Cleanup localStorage khi app khởi động
 // Xóa bất kỳ dữ liệu invalid nào
 const cleanupLocalStorage = () => {
