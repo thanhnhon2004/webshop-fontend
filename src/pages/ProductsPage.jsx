@@ -6,6 +6,8 @@ import { getUser, isLoggedIn } from '../utils/auth';
 import './ProductsPage.css';
 
 
+const BACKEND_URL = 'https://webshop-backend-3-z4be.onrender.com';
+
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -167,7 +169,13 @@ export default function ProductsPage() {
               <article key={product._id} className="product-card">
                 <div className="card-image-wrapper">
                   <img
-                    src={product.image || 'https://via.placeholder.com/300x300?text=LOL+Figure'}
+                    src={
+                      product.image
+                        ? product.image.startsWith('http')
+                          ? product.image
+                          : `${BACKEND_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}`
+                        : 'https://via.placeholder.com/300x300?text=LOL+Figure'
+                    }
                     alt={product.name}
                     className="card-image"
                   />
@@ -241,7 +249,17 @@ export default function ProductsPage() {
             ) : detailProduct ? (
               <div className="modal-body">
                 <div className="modal-img-wrap">
-                  <img src={detailProduct.image || 'https://via.placeholder.com/300x300?text=LOL+Figure'} alt={detailProduct.name} className="modal-img" />
+                  <img
+                    src={
+                      detailProduct.image
+                        ? detailProduct.image.startsWith('http')
+                          ? detailProduct.image
+                          : `${BACKEND_URL}${detailProduct.image.startsWith('/') ? '' : '/'}${detailProduct.image}`
+                        : 'https://via.placeholder.com/300x300?text=LOL+Figure'
+                    }
+                    alt={detailProduct.name}
+                    className="modal-img"
+                  />
                 </div>
                 <h2 className="modal-title">{detailProduct.name}</h2>
                 <div className="modal-info"><span className="modal-label">Giá:</span> <span className="modal-value">{formatPrice(detailProduct.price)}</span></div>
