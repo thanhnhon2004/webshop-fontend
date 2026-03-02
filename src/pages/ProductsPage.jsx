@@ -172,7 +172,9 @@ export default function ProductsPage() {
                     src={
                       product.image
                         ? product.image.startsWith('http')
-                          ? product.image
+                          ? product.image.includes('localhost')
+                            ? product.image.replace('http://localhost:2004', BACKEND_URL)
+                            : product.image
                           : `${BACKEND_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}`
                         : 'https://via.placeholder.com/300x300?text=LOL+Figure'
                     }
@@ -253,7 +255,9 @@ export default function ProductsPage() {
                     src={
                       detailProduct.image
                         ? detailProduct.image.startsWith('http')
-                          ? detailProduct.image
+                          ? detailProduct.image.includes('localhost')
+                            ? detailProduct.image.replace('http://localhost:2004', BACKEND_URL)
+                            : detailProduct.image
                           : `${BACKEND_URL}${detailProduct.image.startsWith('/') ? '' : '/'}${detailProduct.image}`
                         : 'https://via.placeholder.com/300x300?text=LOL+Figure'
                     }
