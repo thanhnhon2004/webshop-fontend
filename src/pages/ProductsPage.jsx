@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { productAPI } from '../services/api';
 import { formatPrice } from '../utils/helpers';
 import { cartAPI } from '../services/api';
 import { getUser, isLoggedIn } from '../utils/auth';
@@ -61,7 +61,7 @@ export default function ProductsPage() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    axios.get('/api/products')
+    productAPI.getAll()
       .then(res => {
         const items = res.data?.data?.items || [];
         setProducts(items);
@@ -80,7 +80,7 @@ export default function ProductsPage() {
     setDetailLoading(true);
     setDetailError(null);
     setDetailProduct(null);
-    axios.get(`/api/products/${detailId}`)
+    productAPI.getDetail(detailId)
       .then(res => {
         setDetailProduct(res.data?.data || null);
         setDetailLoading(false);
